@@ -133,7 +133,7 @@ Add-Handler -Name 'Invoke-HookScript' -Logic {
         $ProcessorArchitecture
     )
 
-    if ($Manifest.homepage -eq 'https://scoop-i18n.abgox.com' -and $Manifest.autoupdate.url -eq 'https://github.com/abgox/scoop-i18n/archive/$matchSha.zip') {
+    if ($Manifest.homepage -eq 'https://scoop-i18n.abgox.com' -and $Manifest.autoupdate.url -eq 'https://raw.atomgit.com/abgox/scoop-i18n/archive/refs/heads/{{ git.sha }}.zip') {
         if ($HookType -eq 'pre_install') {
             # "    Move-Item \"$scoopdir\\shims\\$($_.Name)\" \"$dir\\app\\original\"",
             $Manifest.pre_install[6] = '    Copy-Item "$scoopdir\apps\scoop-accelerator\current\original\$($_.Name)" "$dir\app\original" -Force'
